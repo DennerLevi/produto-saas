@@ -1,0 +1,50 @@
+---
+import config from '../config';
+---
+
+<section id="integracoes" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-indigo text-xs font-semibold uppercase tracking-wider">Integrações</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-grafite mt-2 mb-4">
+        Conecte com seu ecossistema
+      </h2>
+      <p class="text-gray-500">
+        O FlowBoard se integra às ferramentas que você já usa. Novas conexões chegando.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+      {config.integrations.map((integration) => {
+        const isAvailable = integration.status === 'disponivel';
+        return (
+          <div
+            class={`flex items-center gap-4 rounded-xl p-5 border transition-all ${
+              isAvailable
+                ? 'bg-white border-gray-200 hover:border-indigo/30 hover:shadow-md'
+                : 'bg-gray-50 border-dashed border-gray-200 opacity-70'
+            }`}
+          >
+            <div
+              class={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm ${
+                isAvailable ? 'bg-indigo/10 text-indigo' : 'bg-gray-200 text-gray-400'
+              }`}
+            >
+              {integration.name.charAt(0)}
+            </div>
+            <div class="flex-1">
+              <span class="block text-sm font-semibold text-grafite">{integration.name}</span>
+              <span
+                class={`text-xs font-medium ${
+                  isAvailable ? 'text-green-600' : 'text-gray-400'
+                }`}
+              >
+                {isAvailable ? '● Disponível' : '○ Planejada'}
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import config from '../config';
+const { product } = config;
+---
+
+<section class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <!-- Problem -->
+      <div class="relative">
+        <div class="absolute -top-4 -left-4 text-6xl text-red-200 font-display font-bold select-none">
+          &times;
+        </div>
+        <div class="bg-white rounded-2xl border border-red-100 p-8 shadow-sm">
+          <span class="text-red-500 text-xs font-semibold uppercase tracking-wider">O Problema</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-grafite mt-2 mb-4">
+            Caos na gestão de projetos
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            {product.problem}
+          </p>
+          <!-- Stats hint -->
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="bg-red-50 rounded-xl p-4 text-center">
+              <span class="block text-2xl font-bold text-red-500 font-display">40%</span>
+              <span class="text-xs text-gray-500">do tempo perdido</span>
+            </div>
+            <div class="bg-red-50 rounded-xl p-4 text-center">
+              <span class="block text-2xl font-bold text-red-500 font-display">5+</span>
+              <span class="text-xs text-gray-500">ferramentas distintas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solution -->
+      <div class="relative">
+        <div class="absolute -top-4 -left-4 text-4xl text-indigo-300 font-display font-bold select-none">
+          &#10003;
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo/10 p-8 shadow-md shadow-indigo/5">
+          <span class="text-indigo text-xs font-semibold uppercase tracking-wider">A Solução</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-grafite mt-2 mb-4">
+            {product.name} unifica tudo
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            {product.solution}
+          </p>
+          <div class="mt-6 flex items-center gap-3 text-sm text-indigo font-medium">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Produtividade comprovada em projetos-piloto
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

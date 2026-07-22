@@ -1,0 +1,44 @@
+---
+import config from '../config';
+---
+
+<section class="py-20 md:py-28 relative overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-grafite via-grafite to-indigo/90" />
+  <div class="absolute top-0 right-0 w-96 h-96 bg-ciano/10 rounded-full blur-3xl" />
+  <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo/20 rounded-full blur-3xl" />
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
+    <span class="inline-block text-ciano text-xs font-semibold uppercase tracking-wider mb-4">
+      {config.product.name}
+    </span>
+    <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+      Pronto para transformar a gestão da sua equipe?
+    </h2>
+    <p class="text-gray-300 text-lg mb-10 max-w-xl mx-auto">
+      Seja um dos primeiros a usar o FlowBoard. Vagas limitadas para o acesso antecipado.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a
+        href={config.cta.url}
+        class="inline-flex items-center gap-2 bg-white text-grafite font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all shadow-xl text-lg"
+      >
+        {config.cta.text}
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+      <a
+        href="mailto:{config.contact.email}"
+        class="inline-flex items-center gap-2 text-gray-300 font-medium px-8 py-4 rounded-xl border border-gray-500/30 hover:border-gray-400/50 hover:text-white transition-all"
+      >
+        Fale conosco
+      </a>
+    </div>
+
+    <p class="mt-6 text-sm text-gray-400">
+      Sem compromisso. Sem spam. Apenas atualizações sobre o lançamento.
+    </p>
+  </div>
+</section>

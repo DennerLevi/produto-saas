@@ -1,0 +1,36 @@
+---
+import config from '../config';
+const isDemo = config.mode === 'demo';
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={config.seo.description} />
+    <link rel="icon" type="image/svg+xml" href={config.brand.favicon} />
+    <meta property="og:title" content={config.seo.title} />
+    <meta property="og:description" content={config.seo.description} />
+    <meta property="og:image" content={config.seo.ogImage} />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content={isDemo ? 'noindex,nofollow' : 'index,follow'} />
+    <title>{config.seo.title}</title>
+    {isDemo && <meta name="demo" content="true" />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gelo text-grafite font-sans antialiased">
+    {isDemo && (
+      <div class="fixed top-0 left-0 right-0 z-50 bg-indigo text-white text-center text-xs py-1 font-medium">
+        ⚡ Demonstração conceitual — Produto em desenvolvimento
+      </div>
+    )}
+    <slot />
+  </body>
+</html>

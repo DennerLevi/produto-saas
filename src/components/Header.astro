@@ -1,0 +1,50 @@
+---
+import config from '../config';
+---
+
+<header class="fixed top-8 left-0 right-0 z-40">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-white/80 backdrop-blur-xl border border-gray-200/60 rounded-2xl px-6 py-3 flex items-center justify-between shadow-sm">
+      <a href="/" class="flex items-center gap-2">
+        <img src={config.brand.logo} alt={config.brand.name} class="h-8 w-auto" />
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#recursos" class="text-sm font-medium text-gray-600 hover:text-indigo transition-colors">
+          Recursos
+        </a>
+        <a href="#como-funciona" class="text-sm font-medium text-gray-600 hover:text-indigo transition-colors">
+          Como funciona
+        </a>
+        <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-indigo transition-colors">
+          FAQ
+        </a>
+      </div>
+
+      <a
+        href={config.cta.url}
+        class="inline-flex items-center gap-2 bg-indigo text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo/90 transition-all shadow-lg shadow-indigo/25"
+      >
+        {config.cta.text}
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Header shrink on scroll
+  const header = document.querySelector('header');
+  const handleScroll = () => {
+    if (window.scrollY > 20) {
+      header.classList.add('top-4');
+      header.classList.remove('top-8');
+    } else {
+      header.classList.remove('top-4');
+      header.classList.add('top-8');
+    }
+  };
+  window.addEventListener('scroll', handleScroll, { passive: true });
+</script>

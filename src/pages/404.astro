@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import config from '../config';
+---
+
+<Base>
+  <div class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+    <span class="text-8xl font-display font-bold text-indigo/20 mb-4">404</span>
+    <h1 class="font-display text-3xl font-bold text-grafite mb-3">Página não encontrada</h1>
+    <p class="text-gray-500 mb-8 max-w-md">
+      A página que você procura não existe ou foi movida.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 bg-indigo text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo/90 transition-all shadow-lg shadow-indigo/25"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Voltar para o {config.brand.name}
+    </a>
+  </div>
+</Base>

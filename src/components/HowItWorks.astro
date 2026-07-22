@@ -1,0 +1,32 @@
+---
+import config from '../config';
+---
+
+<section id="como-funciona" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-ciano text-xs font-semibold uppercase tracking-wider">Como funciona</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-grafite mt-2 mb-4">
+        Comece em 3 passos simples
+      </h2>
+      <p class="text-gray-500">
+        Do convite ao primeiro relatório em minutos. Sem curva de aprendizado.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <!-- Connector line (desktop) -->
+      <div class="hidden md:block absolute top-16 left-[16.66%] right-[16.66%] h-0.5 bg-gradient-to-r from-indigo/30 via-ciano/30 to-indigo/30" />
+
+      {config.howItWorks.map((step) => (
+        <div class="relative flex flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-indigo text-white flex items-center justify-center font-display font-bold text-xl mb-6 relative z-10 shadow-lg shadow-indigo/25">
+            {step.step}
+          </div>
+          <h3 class="font-display font-bold text-xl text-grafite mb-3">{step.title}</h3>
+          <p class="text-gray-500 text-sm leading-relaxed max-w-xs">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
